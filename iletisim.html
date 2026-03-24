@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>İletişim | ÇAKIR STUDIO</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --dark: #050a14;
+      --accent: #3b82f6;
+      --text-muted: #64748b;
+      --border: rgba(0, 0, 0, 0.08);
+      --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #fafbfc; color: var(--dark); overflow-x: hidden; }
+
+    /* --- Navbar & Geri Dön --- */
+    header {
+      position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+      width: 90%; max-width: 1200px; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 0;
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; text-decoration: none; color: white; mix-blend-mode: difference; }
+    .logo span { color: var(--accent); }
+
+    .back-btn {
+      text-decoration: none; color: var(--dark); font-weight: 700; 
+      background: white; padding: 10px 20px; border-radius: 50px; 
+      font-size: 0.8rem; box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      display: flex; align-items: center; gap: 8px; transition: 0.3s;
+    }
+    .back-btn:hover { transform: translateX(-5px); background: var(--accent); color: white; }
+
+    /* --- MODERN HERO --- */
+    .hero-split {
+      display: grid; grid-template-columns: 1.2fr 0.8fr;
+      min-height: 65vh; background: var(--dark);
+      border-radius: 0 0 60px 60px; overflow: hidden; position: relative;
+    }
+    
+    .hero-text {
+      padding: 120px 8% 60px; color: white;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-text h1 { font-size: clamp(1.8rem, 5vw, 4rem); font-weight: 800; line-height: 1.1; letter-spacing: -2px; }
+    .hero-text p { color: #cbd5e1; margin-top: 15px; font-size: clamp(0.9rem, 2vw, 1.1rem); max-width: 450px; opacity: 0.9; }
+    
+    .hero-image {
+      background: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80') center/cover;
+      position: relative;
+    }
+    .hero-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--dark), transparent);
+    }
+
+    /* --- Contact Grid --- */
+    .wrapper { max-width: 1200px; margin: -60px auto 100px; padding: 0 5%; position: relative; z-index: 10; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 30px;
+    }
+
+    .info-panel { display: flex; flex-direction: column; gap: 20px; }
+    .info-card {
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+      padding: 30px; border-radius: 30px;
+      border: 1px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    }
+    .info-card i { font-size: 1.6rem; color: var(--accent); margin-bottom: 12px; display: block; }
+    .info-card h3 { margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; }
+    .info-card p, .info-card a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; line-height: 1.6; }
+
+    .form-panel {
+      background: white; padding: 50px; border-radius: 40px;
+      border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 25px; }
+    .form-group label { display: block; margin-bottom: 10px; font-weight: 700; font-size: 0.8rem; color: var(--text-muted); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 1.1rem; border-radius: 16px;
+      border: 2px solid #f1f5f9; background: #f8fafc;
+      font-family: inherit; outline: none; transition: 0.3s; font-size: 1rem;
+    }
+    
+    .submit-btn {
+      width: 100%; padding: 1.2rem; border-radius: 16px; border: none;
+      background: var(--accent); color: white; font-weight: 800; cursor: pointer;
+      transition: 0.4s; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .submit-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(59, 130, 246, 0.3); }
+
+    .social-links { display: flex; gap: 12px; margin-top: 15px; }
+    .social-links a {
+      width: 45px; height: 45px; border-radius: 14px; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center; color: var(--dark);
+      font-size: 1.1rem; transition: 0.3s; text-decoration: none;
+    }
+    .social-links a:hover { background: var(--accent); color: white; }
+
+    /* --- MOBİL ÖZEL DÜZENLEME --- */
+    @media (max-width: 768px) {
+      /* Görseli yandan birazcık kapatıp metne yer açıyoruz */
+      .hero-split { 
+        grid-template-columns: 1.6fr 0.4fr; 
+        min-height: 45vh; 
+        border-radius: 0 0 35px 35px; 
+      }
+
+      .hero-text { 
+        padding: 100px 5% 40px 6%; 
+        justify-content: center;
+      }
+
+      .hero-text h1 { 
+        font-size: 1.55rem; 
+        line-height: 1.25;
+        letter-spacing: -1px; 
+      }
+
+      .hero-text p { 
+        font-size: 0.5rem; 
+        line-height: 1.4; 
+        margin-top: 10px;
+        max-width: 95%; 
+      }
+
+      /* Mobilde görselin üzerine hafif bir karanlık ekleyerek metni ayırıyoruz */
+      .hero-image::after {
+        background: linear-gradient(to right, var(--dark) 30%, transparent 100%);
+      }
+
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .wrapper { margin-top: -30px; }
+      .form-panel { padding: 30px 20px; }
+    }
+    /* --- MOBİL ÖZEL DÜZENLEME (Görseli Sola Doğru Açan Revize) --- */
+    @media (max-width: 768px) {
+      .hero-split { 
+        /* Görsel alanını 0.4'ten 0.7'ye çıkararak sola doğru açtık */
+        grid-template-columns: 1.3fr 1.7fr; 
+        min-height: 45vh; 
+        border-radius: 0 0 35px 35px; 
+      }
+
+      .hero-text { 
+        padding: 100px 4% 40px 6%; 
+        justify-content: center;
+      }
+
+      .hero-text h1 { 
+        font-size: 2.55rem; 
+        line-height: 1.25;
+        letter-spacing: -1px; 
+      }
+
+      .hero-text p { 
+        font-size: 0.8rem; 
+        line-height: 1.8; 
+        margin-top: 10px;
+        max-width: center; /* Metni biraz daha daraltarak resme alan bıraktık */
+      }
+
+      /* Karartmayı %30'dan %15'e çekerek resmin daha net görünmesini sağladık */
+      .hero-image::after {
+        background: linear-gradient(to right, var(--dark) 15%, transparent 100%);
+      }
+
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; gap: 0; }
+      .wrapper { margin-top: -30px; }
+      .form-panel { padding: 30px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">  WEBPRO<span>STUDIO</span></a>
+  <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Geri Dön</a>
+</header>
+
+<section class="hero-split">
+  <div class="hero-text">
+    <h1>Birlikte <br><span>büyük düşünelim.</span></h1>
+    <p>Van'ın kreatif gücüyle tanışın, markanızı dijitalin zirvesine taşıyalım.</p>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<div class="wrapper">
+  <div class="contact-grid">
+    
+    <div class="info-panel">
+      <div class="info-card">
+        <i class="fas fa-location-dot"></i>
+        <h3>Lokasyon</h3>
+        <p>Van, Türkiye <br> Dijital Tasarım & Yazılım Ofisi</p>
+      </div>
+
+      <div class="info-card">
+        <i class="fas fa-phone-volume"></i>
+        <h3>İletişime Geçin</h3>
+        <p><a href="tel:+905462682570">+90 546 268 25 70</a></p>
+        <p><a href="mailto:info@cakirstudio.com">info@cakirstudio.com</a></p>
+      </div>
+
+      <div class="info-card">
+        <h3>Sosyal Medya</h3>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-behance"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <form action="#">
+        <div class="form-row">
+          <div class="form-group">
+            <label>ADINIZ</label>
+            <input type="text" placeholder="Ad Soyad" required>
+          </div>
+          <div class="form-group">
+            <label>E-POSTA</label>
+            <input type="email" placeholder="ornek@mail.com" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label>İLGİLENİLEN HİZMET</label>
+          <select required>
+            <option value="">Seçiniz...</option>
+            <option value="yazilim">Özel Yazılım</option>
+            <option value="tasarim">Logo & Branding</option>
+            <option value="web">Web Tasarım</option>
+            <option value="diger">Diğer</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>MESAJINIZ</label>
+          <textarea rows="4" placeholder="Projenizden bahsedin..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+          Mesajı Gönder <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<footer style="padding: 40px 5%; text-align: center; color: var(--text-muted); font-size: 0.8rem; font-weight: 600;">
+  <p>&copy; 2026 ÇAKIR STUDIO | CREATIVE DIGITAL AGENCY</p>
+</footer>
+
+</body>
+</html>
